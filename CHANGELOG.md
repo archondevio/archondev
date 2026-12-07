@@ -4,6 +4,21 @@ All notable changes to ArchonDev are documented here.
 
 ---
 
+## [4.0.0] - 2026-12-07
+
+### One download for every AI coding tool
+
+- Replaced the seven per-tool Lite packages with one universal `archondev.zip`. The old per-tool download URLs serve the same file.
+- Skills now use the open Agent Skills format (`<name>/SKILL.md`), shipped in `.agents/skills/` (Codex, Cursor, GitHub Copilot, Gemini CLI, Windsurf) and `.claude/skills/` (Claude Code, where each skill is also a slash command). The Claude Code command files are replaced by skills.
+- New skills (35 total, was 29): `prove-it-works`, `test-driven-development`, `grill-and-plan`, `security-review`, `dependency-check`, `careful`.
+- `AGENTS.md` rewritten around proof before "done", one-way doors and self-regulation; `CLAUDE.md` now imports it.
+- Safer install: only `AGENTS.md`, `CLAUDE.md` and `GEMINI.md` at the project root; package README moved to `.archon/README.md`; `DEPENDENCIES.md` moved to `.archon/`.
+- Fixes: code review no longer silences empty catch blocks with a comment; session start no longer deletes files silently; context handoff no longer relies on the model guessing its context percentage; accessibility audit covers the WCAG 2.2 additions; model guidance uses tiers instead of dated model names; git rollback covers merge commits and reflog recovery.
+- Removed all ArchonDev CLI references from the package and website. The package is versioned separately in `archondev-lite/VERSION`.
+- Build: `scripts/build-lite-packages.sh` now builds and verifies by default and only publishes with `--deploy`, asking before each step.
+
+---
+
 ## [3.3.0] - 2026-07-08
 
 ### UX/UI Expert Review Lite Skill
